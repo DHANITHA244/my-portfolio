@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dhanitha's Portfolio - Creative Web Developer</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --success-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --warning-gradient: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            --danger-gradient: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            --purple-gradient: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            --blue-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --pink-gradient: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            --green-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+        }
+
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .bg-animation::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            animation: gradientShift 8s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0% { background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%); }
+            25% { background: linear-gradient(135deg, #f093fb 0%, #f5576c 50%, #4facfe 100%); }
+            50% { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 50%, #43e97b 100%); }
+            75% { background: linear-gradient(135deg, #43e97b 0%, #38f9d7 50%, #fa709a 100%); }
+            100% { background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%); }
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            padding: 20px 30px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2em;
+            font-weight: 800;
+            background: linear-gradient(45deg, #fff, #f0f0f0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            color: #fff;
+            font-size: 1.2em;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            padding: 12px 20px;
+            border-radius: 25px;
+            font-weight: 500;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .nav-links a:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Main Content */
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .profile-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+            height: fit-content;
+            position: sticky;
+            top: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .profile-image-container {
+            position: relative;
+            margin-bottom: 25px;
+        }
+
+        .profile-image {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: var(--primary-gradient);
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3.5em;
+            font-weight: bold;
+            position: relative;
+            overflow: hidden;
+            border: 6px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .profile-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .upload-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            cursor: pointer;
+        }
+
+        .profile-image-container:hover .upload-overlay {
+            opacity: 1;
+        }
+
+        .upload-overlay i {
+            color: white;
+            font-size: 2em;
+        }
+
+        .profile-details h1 {
+            margin-bottom: 10px;
+            color: #333;
+            font-size: 2.2em;
+            font-weight: 700;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .profile-info {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 12px 20px;
+            background: rgba(102, 126, 234, 0.1);
+            border-radius: 20px;
+            color: #555;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .info-item:hover {
+            transform: translateY(-2px);
+            background: rgba(102, 126, 234, 0.2);
+        }
+
+        .info-item i {
+            font-size: 1.2em;
+            color: #667eea;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .social-links a {
+            width: 50px;
+            height: 50px;
+            border-radius: 15px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3em;
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:nth-child(1) { background: var(--primary-gradient); }
+        .social-links a:nth-child(2) { background: var(--secondary-gradient); }
+        .social-links a:nth-child(3) { background: var(--success-gradient); }
+        .social-links a:nth-child(4) { background: var(--warning-gradient); }
+
+        .social-links a:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .content-area {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .section {
+            margin-bottom: 50px;
+        }
+
+        .section h2 {
+            color: #333;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid transparent;
+            border-image: var(--primary-gradient) 1;
+            font-size: 2.2em;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .section h2 i {
+            font-size: 0.8em;
+            color: #667eea;
+        }
+
+        .about-content {
+            font-size: 1.1em;
+            line-height: 1.8;
+            color: #555;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(240, 147, 251, 0.1) 100%);
+            padding: 30px;
+            border-radius: 20px;
+            border-left: 5px solid #667eea;
+        }
+
+        .skills {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .skill-item {
+            color: white;
+            padding: 25px 20px;
+            border-radius: 20px;
+            text-align: center;
+            transform: translateY(0);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            min-height: 80px;
+        }
+
+        .skill-item:nth-child(4n+1) { background: var(--primary-gradient); }
+        .skill-item:nth-child(4n+2) { background: var(--secondary-gradient); }
+        .skill-item:nth-child(4n+3) { background: var(--success-gradient); }
+        .skill-item:nth-child(4n+4) { background: var(--warning-gradient); }
+
+        .skill-item:hover {
+            transform: translateY(-8px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .skill-item i {
+            font-size: 1.5em;
+        }
+
+        .skill-remove {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: rgba(255, 255, 255, 0.3);
+            border: none;
+            border-radius: 50%;
+            width: 25px;
+            height: 25px;
+            cursor: pointer;
+            color: white;
+            font-size: 0.8em;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .project-card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border: 2px solid rgba(102, 126, 234, 0.1);
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Admin Panel */
+        .admin-panel {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 40px;
+            margin-top: 30px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+            display: none;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .admin-panel.active {
+            display: block;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .admin-toggle {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            background: var(--primary-gradient);
+            color: white;
+            border: none;
+            padding: 18px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            font-size: 1.1em;
+        }
+
+        .admin-toggle:hover {
+            transform: scale(1.1) translateY(-2px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        .admin-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+            font-size: 1.1em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-group label i {
+            color: #667eea;
+            font-size: 1.2em;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #e1e5e9;
+            border-radius: 15px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+            background: rgba(255, 255, 255, 0.8);
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 20px rgba(102, 126, 234, 0.2);
+            background: white;
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .file-label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 15px 20px;
+            background: var(--success-gradient);
+            color: white;
+            border-radius: 15px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .file-label:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn {
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-right: 15px;
+            margin-bottom: 10px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1em;
+        }
+
+        .btn-primary { background: var(--primary-gradient); }
+        .btn-success { background: var(--success-gradient); }
+        .btn-warning { background: var(--warning-gradient); }
+        .btn-danger { background: var(--danger-gradient); }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .admin-toggle {
+                top: 15px;
+                right: 15px;
+                padding: 12px 18px;
+            }
+
+            .admin-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .skills {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation"></div>
+    
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <nav>
+                <div class="logo">
+                    <i class="fas fa-code"></i>
+                    Dhanitha's Portfolio
+                </div>
+                <div class="nav-links">
+                    <a href="#about"><i class="fas fa-user"></i> About</a>
+                    <a href="#skills"><i class="fas fa-cogs"></i> Skills</a>
+                    <a href="#projects"><i class="fas fa-folder-open"></i> Projects</a>
+                    <a href="#contact"><i class="fas fa-envelope"></i> Contact</a>
+                </div>
+            </nav>
+        </header>
+
+        <!-- Admin Toggle Button -->
+        <button class="admin-toggle" onclick="toggleAdmin()">
+            <i class="fas fa-cog"></i> Admin Panel
+        </button>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Profile Card -->
+            <div class="profile-card">
+                <div class="profile-image-container">
+                    <div class="profile-image" id="profileImage">D</div>
+                    <div class="upload-overlay" onclick="document.getElementById('imageUpload').click()">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                    <input type="file" id="imageUpload" accept="image/*" style="display: none;" onchange="handleImageUpload(event)">
+                </div>
+                <div class="profile-details">
+                    <h1 id="displayName">Dhanitha</h1>
+                </div>
+                <div class="profile-info">
+                    <div class="info-item">
+                        <i class="fas fa-birthday-cake"></i>
+                        <span id="displayAge">Age: 25</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-briefcase"></i>
+                        <span id="displayRole">Creative Web Developer</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span id="displayLocation">Sri Lanka</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-envelope"></i>
+                        <span id="displayEmail">dhanitha@example.com</span>
+                    </div>
+                </div>
+                <div class="social-links">
+                    <a href="#" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" title="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+
+            <!-- Content Area -->
+            <div class="content-area">
+                <!-- About Section -->
+                <div class="section" id="about">
+                    <h2><i class="fas fa-user-circle"></i>About Me</h2>
+                    <div class="about-content" id="displayAbout">
+                        I'm Dhanitha, a passionate and creative web developer with a love for building beautiful, functional, and user-friendly websites. With expertise in modern web technologies, I transform ideas into stunning digital experiences. I'm always eager to learn new technologies and take on challenging projects that push the boundaries of what's possible on the web.
+                    </div>
+                </div>
+
+                <!-- Skills Section -->
+                <div class="section" id="skills">
+                    <h2><i class="fas fa-tools"></i>Skills & Expertise</h2>
+                    <div class="skills" id="skillsContainer">
+                        <div class="skill-item">
+                            <i class="fab fa-html5"></i>
+                            HTML5/CSS3
+                        </div>
+                        <div class="skill-item">
+                            <i class="fab fa-js-square"></i>
+                            JavaScript
+                        </div>
+                        <div class="skill-item">
+                            <i class="fab fa-react"></i>
+                            React
+                        </div>
+                        <div class="skill-item">
+                            <i class="fab fa-node-js"></i>
+                            Node.js
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Projects Section -->
+                <div class="section" id="projects">
+                    <h2><i class="fas fa-laptop-code"></i>Projects</h2>
+                    <div class="projects-grid" id="projectsContainer">
+                        <div class="project-card">
+                            <h3>Add Your First Project</h3>
+                            <p>Use the admin panel to showcase your amazing projects!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Section -->
+                <div class="section" id="contact">
+                    <h2><i class="fas fa-paper-plane"></i>Get In Touch</h2>
+                    <div class="about-content">
+                        <p>I'm always excited to connect with fellow developers, potential clients, and anyone interested in creating something amazing together. Feel free to reach out!</p>
+                        <br>
+                        <p><strong>Let's build something incredible together! 🚀</strong></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Panel -->
+        <div class="admin-panel" id="adminPanel">
+            <h2><i class="fas fa-cogs"></i> Admin Panel - Customize Your Portfolio</h2>
+            
+            <div class="admin-grid">
+                <div class="form-group">
+                    <label for="nameInput">
+                        <i class="fas fa-user"></i>
+                        Full Name:
+                    </label>
+                    <input type="text" id="nameInput" placeholder="Enter your full name">
+                </div>
+
+                <div class="form-group">
+                    <label for="ageInput">
+                        <i class="fas fa-birthday-cake"></i>
+                        Age:
+                    </label>
+                    <input type="number" id="ageInput" placeholder="Enter your age">
+                </div>
+
+                <div class="form-group">
+                    <label for="roleInput">
+                        <i class="fas fa-briefcase"></i>
+                        Role/Title:
+                    </label>
+                    <input type="text" id="roleInput" placeholder="e.g., Creative Web Developer">
+                </div>
+
+                <div class="form-group">
+                    <label for="locationInput">
+                        <i class="fas fa-map-marker-alt"></i>
+                        Location:
+                    </label>
+                    <input type="text" id="locationInput" placeholder="Your location">
+                </div>
+
+                <div class="form-group">
+                    <label for="emailInput">
+                        <i class="fas fa-envelope"></i>
+                        Email:
+                    </label>
+                    <input type="email" id="emailInput" placeholder="your.email@example.com">
+                </div>
+
+                <div class="form-group">
+                    <label for="profileImageInput">
+                        <i class="fas fa-image"></i>
+                        Profile Image:
+                    </label>
+                    <label for="profileImageInput" class="file-label">
+                        <i class="fas fa-upload"></i>
+                        Choose Profile Image
+                    </label>
+                    <input type="file" id="profileImageInput" class="file-input" accept="image/*" onchange="handleAdminImageUpload(event)">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="aboutInput">
+                    <i class="fas fa-quote-left"></i>
+                    About Me:
+                </label>
+                <textarea id="aboutInput" rows="4" placeholder="Tell us about yourself..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="skillInput">
+                    <i class="fas fa-plus-circle"></i>
+                    Add New Skill:
+                </label>
+                <input type="text" id="skillInput" placeholder="Enter a skill (e.g., React, Node.js)">
+                <button class="btn btn-success" onclick="addSkill()">
+                    <i class="fas fa-plus"></i>
+                    Add Skill
+                </button>
+            </div>
+
+            <div style="margin-top: 30px;">
+                <button class="btn btn-primary" onclick="updateProfile()">
+                    <i class="fas fa-save"></i>
+                    Update Portfolio
+                </button>
+                <button class="btn btn-warning" onclick="resetProfile()">
+                    <i class="fas fa-undo"></i>
+                    Reset to Default
+                </button>
+                <button class="btn btn-danger" onclick="toggleAdmin()">
+                    <i class="fas fa-times"></i>
+                    Close Admin
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Portfolio data storage
+        let portfolioData = {
+            name: "Dhanitha",
+            age: 25,
+            role: "Creative Web Developer",
+            location: "Sri Lanka",
+            email: "dhanitha@example.com",
+            about: "I'm Dhanitha, a passionate and creative web developer with a love for building beautiful, functional, and user-friendly websites. With expertise in modern web technologies, I transform ideas into stunning digital experiences. I'm always eager to learn new technologies and take on challenging projects that push the boundaries of what's possible on the web.",
+            skills: ["HTML5/CSS3", "JavaScript", "React", "Node.js"],
+            profileImage: null
+        };
+
+        // Skill icons mapping
+        const skillIcons = {
+            "HTML5/CSS3": "fab fa-html5",
+            "JavaScript": "fab fa-js-square",
+            "React": "fab fa-react",
+            "Node.js": "fab fa-node-js",
+            "Python": "fab fa-python",
+            "PHP": "fab fa-php",
+            "Vue.js": "fab fa-vuejs",
+            "Angular": "fab fa-angular",
+            "Bootstrap": "fab fa-bootstrap",
+            "Sass": "fab fa-sass",
+            "Git": "fab fa-git-alt",
+            "WordPress": "fab fa-wordpress",
+            "Laravel": "fab fa-laravel",
+            "Docker": "fab fa-docker",
+            "AWS": "fab fa-aws",
+            "Database": "fas fa-database",
+            "API": "fas fa-code",
+            "UI/UX": "fas fa-paint-brush",
+            "Mobile": "fas fa-mobile-alt",
+            "SEO": "fas fa-search"
+        };
+
+        // Toggle Admin Panel
+        function toggleAdmin() {
+            const adminPanel = document.getElementById('adminPanel');
+            adminPanel.classList.toggle('active');
+            
+            if (adminPanel.classList.contains('active')) {
+                // Populate form with current data
+                document.getElementById('nameInput').value = portfolioData.name;
+                document.getElementById('ageInput').value = portfolioData.age;
+                document.getElementById('roleInput').value = portfolioData.role;
+                document.getElementById('locationInput').value = portfolioData.location;
+                document.getElementById('emailInput').value = portfolioData.email;
+                document.getElementById('aboutInput').value = portfolioData.about;
+                
+                // Scroll to admin panel
+                adminPanel.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Handle image upload from profile picture
+        function handleImageUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    portfolioData.profileImage = e.target.result;
+                    updateProfileImage();
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // Handle image upload from admin panel
+        function handleAdminImageUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    portfolioData.profileImage = e.target.result;
+                    updateProfileImage();
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // Update profile image display
+        function updateProfileImage() {
+            const profileImage = document.getElementById('profileImage');
+            if (portfolioData.profileImage) {
+                profileImage.innerHTML = `<img src="${portfolioData.profileImage}" alt="Profile">`;
+            } else {
+                profileImage.innerHTML = portfolioData.name.charAt(0).toUpperCase();
+            }
+        }
+
+        // Update Profile
+        function updateProfile() {
+            // Show loading state
+            const btn = event.target;
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<div class="loading"></div> Updating...';
+            btn.disabled = true;
+
+            // Simulate loading delay
+            setTimeout(() => {
+                // Get values from form
+                portfolioData.name = document.getElementById('nameInput').value || portfolioData.name;
+                portfolioData.age = document.getElementById('ageInput').value || portfolioData.age;
+                portfolioData.role = document.getElementById('roleInput').value || portfolioData.role;
+                portfolioData.location = document.getElementById('locationInput').value || portfolioData.location;
+                portfolioData.email = document.getElementById('emailInput').value || portfolioData.email;
+                portfolioData.about = document.getElementById('aboutInput').value || portfolioData.about;
+
+                // Update display
+                document.getElementById('displayName').textContent = portfolioData.name;
+                document.getElementById('displayAge').textContent = `Age: ${portfolioData.age}`;
+                document.getElementById('displayRole').textContent = portfolioData.role;
+                document.getElementById('displayLocation').textContent = portfolioData.location;
+                document.getElementById('displayEmail').textContent = portfolioData.email;
+                document.getElementById('displayAbout').textContent = portfolioData.about;
+                
+                // Update profile image initial or image
+                updateProfileImage();
+
+                // Update page title
+                document.title = `${portfolioData.name}'s Portfolio - ${portfolioData.role}`;
+
+                // Restore button
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+
+                // Show success message
+                showNotification('Portfolio updated successfully! 🎉', 'success');
+                
+                // Close admin panel after a short delay
+                setTimeout(() => {
+                    toggleAdmin();
+                }, 1000);
+            }, 1500);
+        }
+
+        // Add Skill with icon detection
+        function addSkill() {
+            const skillInput = document.getElementById('skillInput');
+            const skill = skillInput.value.trim();
+            
+            if (skill && !portfolioData.skills.includes(skill)) {
+                portfolioData.skills.push(skill);
+                renderSkills();
+                skillInput.value = '';
+                showNotification(`Skill "${skill}" added successfully! 🚀`, 'success');
+            } else if (portfolioData.skills.includes(skill)) {
+                showNotification('This skill already exists! 😊', 'warning');
+            } else {
+                showNotification('Please enter a skill name! 📝', 'warning');
+            }
+        }
+
+        // Render Skills with colorful icons
+        function renderSkills() {
+            const skillsContainer = document.getElementById('skillsContainer');
+            skillsContainer.innerHTML = '';
+            
+            portfolioData.skills.forEach((skill, index) => {
+                const skillElement = document.createElement('div');
+                skillElement.className = 'skill-item';
+                
+                // Find appropriate icon
+                let icon = 'fas fa-code'; // default icon
+                for (const [key, iconClass] of Object.entries(skillIcons)) {
+                    if (skill.toLowerCase().includes(key.toLowerCase()) || key.toLowerCase().includes(skill.toLowerCase())) {
+                        icon = iconClass;
+                        break;
+                    }
+                }
+                
+                skillElement.innerHTML = `
+                    <i class="${icon}"></i>
+                    ${skill}
+                    <button onclick="removeSkill(${index})" class="skill-remove" title="Remove skill">✕</button>
+                `;
+                skillsContainer.appendChild(skillElement);
+            });
+        }
+
+        // Remove Skill
+        function removeSkill(index) {
+            const removedSkill = portfolioData.skills[index];
+            portfolioData.skills.splice(index, 1);
+            renderSkills();
+            showNotification(`Skill "${removedSkill}" removed! 🗑️`, 'warning');
+        }
+
+        // Reset Profile to Default
+        function resetProfile() {
+            if (confirm('Are you sure you want to reset all data to default? This action cannot be undone.')) {
+                portfolioData = {
+                    name: "Dhanitha",
+                    age: 25,
+                    role: "Creative Web Developer",
+                    location: "Sri Lanka",
+                    email: "dhanitha@example.com",
+                    about: "I'm Dhanitha, a passionate and creative web developer with a love for building beautiful, functional, and user-friendly websites. With expertise in modern web technologies, I transform ideas into stunning digital experiences. I'm always eager to learn new technologies and take on challenging projects that push the boundaries of what's possible on the web.",
+                    skills: ["HTML5/CSS3", "JavaScript", "React", "Node.js"],
+                    profileImage: null
+                };
+                
+                // Update all displays
+                updateAllDisplays();
+                renderSkills();
+                showNotification('Profile reset to default! 🔄', 'success');
+            }
+        }
+
+        // Update all display elements
+        function updateAllDisplays() {
+            document.getElementById('displayName').textContent = portfolioData.name;
+            document.getElementById('displayAge').textContent = `Age: ${portfolioData.age}`;
+            document.getElementById('displayRole').textContent = portfolioData.role;
+            document.getElementById('displayLocation').textContent = portfolioData.location;
+            document.getElementById('displayEmail').textContent = portfolioData.email;
+            document.getElementById('displayAbout').textContent = portfolioData.about;
+            updateProfileImage();
+            document.title = `${portfolioData.name}'s Portfolio - ${portfolioData.role}`;
+        }
+
+        // Show notification
+        function showNotification(message, type = 'success') {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 100px;
+                right: 30px;
+                padding: 20px 25px;
+                border-radius: 15px;
+                color: white;
+                font-weight: 600;
+                z-index: 10000;
+                transform: translateX(100%);
+                transition: all 0.3s ease;
+                max-width: 300px;
+                box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+            `;
+            
+            // Set background based on type
+            switch(type) {
+                case 'success':
+                    notification.style.background = 'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)';
+                    break;
+                case 'warning':
+                    notification.style.background = 'linear-gradient(135deg, #fa709a 0%, #fee140 100%)';
+                    break;
+                case 'error':
+                    notification.style.background = 'linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%)';
+                    break;
+            }
+            
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            // Slide in
+            setTimeout(() => {
+                notification.style.transform = 'translateX(0)';
+            }, 100);
+            
+            // Slide out and remove
+            setTimeout(() => {
+                notification.style.transform = 'translateX(100%)';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+
+        // Allow Enter key to add skills
+        document.addEventListener('DOMContentLoaded', function() {
+            renderSkills();
+            updateAllDisplays();
+            
+            // Add enter key listener for skill input
+            const skillInput = document.getElementById('skillInput');
+            skillInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    addSkill();
+                }
+            });
+        });
+
+        // Smooth scrolling for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add some interactive effects
+        document.addEventListener('mousemove', function(e) {
+            const cards = document.querySelectorAll('.profile-card, .content-area, .admin-panel');
+            cards.forEach(card => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                if (x >= 0 && x <= rect.width && y >= 0 && y <= rect.height) {
+                    const xPercent = x / rect.width;
+                    const yPercent = y / rect.height;
+                    const rotateX = (yPercent - 0.5) * 5;
+                    const rotateY = (0.5 - xPercent) * 5;
+                    
+                    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+                }
+            });
+        });
+
+        // Reset card transforms when mouse leaves
+        document.addEventListener('mouseleave', function() {
+            const cards = document.querySelectorAll('.profile-card, .content-area, .admin-panel');
+            cards.forEach(card => {
+                card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg)';
+            });
+        });
+    </script>
+</body>
+</html>
+
+        
